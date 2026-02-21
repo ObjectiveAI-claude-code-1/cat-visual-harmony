@@ -1,0 +1,166 @@
+{
+  "type": "scalar.function",
+  "input_schema": {
+    "type": "object",
+    "description": "A photograph of a cat to evaluate for overall visual harmony — how well the cat, lighting, and surrounding environment work together as a unified visual experience.",
+    "properties": {
+      "cat_photograph": {
+        "type": "image",
+        "description": "A photograph containing a cat within its environment. The image should capture the cat along with its surrounding setting, including the lighting conditions and background elements. This is the complete visual scene that will be evaluated for tonal unity, subject-setting sympathy, and visual cooperation."
+      }
+    },
+    "required": [
+      "cat_photograph"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.cat_photograph"
+            },
+            {
+              "type": "text",
+              "text": "Look at this photograph of a cat within its environment. Do the colors and tones across the entire frame — the cat, the lighting, and the surroundings — feel like they belong to the same palette? Do the tones agree with each other, or do they clash?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The tones are beautifully unified. The cat, the light, and the environment all share a coherent palette — warm speaks to warm, cool to cool, and everything feels as though it exists under the same light in the same moment."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The tones are somewhat consistent but there are noticeable mismatches. Parts of the frame feel tonally coherent while other areas pull in a slightly different tonal direction, as though the palette isn't fully committed."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The tones clash. The cat and its surroundings feel like they exist under different light — the color temperatures argue with each other and the frame lacks a coherent tonal identity."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "developer",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are evaluating cat photographs for a curated collection. Your role is to assess whether the environment in each photograph supports and cradles the cat as a subject, or whether the setting competes with, distracts from, or undermines it. A sympathetic setting matches the mood and energy of the cat. Visual complexity and richness in the environment are welcome when they feel like natural context, but penalize settings that feel hostile, indifferent, or distracting to the subject."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.cat_photograph"
+            },
+            {
+              "type": "text",
+              "text": "Does the setting in this photograph support the cat, or does it work against it?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The setting beautifully supports the cat. The environment feels like a place the cat naturally inhabits — it cradles the subject, matches its mood, and serves its presence rather than competing for attention."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The setting is adequate but imperfect. Some elements of the environment support the cat while others feel slightly at odds with the subject, creating a mixed sense of belonging."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The setting works against the cat. The environment feels distracting, chaotic, or mismatched — as though the cat was dropped into a space that competes with it rather than supporting it."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I'm curating cat photographs for a gallery. I need to select images where every visual element cooperates toward a single coherent impression. Here is a photograph:"
+            },
+            {
+              "$jmespath": "input.cat_photograph"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "I can see this cat photograph. I'll evaluate how all the visual elements work together. What specifically would you like me to assess?"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Consider every visual element in this photograph — the light, color, texture, space, the cat, and the background. Are all of these elements working together toward a single coherent impression, or are they pulling in different directions? Does the photograph feel effortless and settled, or restless and fragmented?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "Every element cooperates. Light, color, texture, and space all work together effortlessly — the eye moves through the image naturally, nothing jars, and the photograph resolves into a single, settled, inviting impression where every element knows its role."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Most elements cooperate, but some pull in slightly different directions. The photograph is largely coherent but there are moments of mild visual tension that prevent it from feeling fully settled and effortless."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The elements feel fragmented and restless. Visual elements pull in competing directions — the eye snags on mismatches, and the photograph feels like a collection of parts that coexist without cohesion rather than a unified whole."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    }
+  ],
+  "description": "Scores the visual harmony of a cat photograph — how well the cat, lighting, and environment cooperate as a unified scene. Evaluates tonal unity, subject-setting sympathy, and overall visual cooperation. Penalizes clashing tones, distracting settings, and fragmented compositions."
+}
